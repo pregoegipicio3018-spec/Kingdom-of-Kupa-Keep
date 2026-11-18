@@ -1,0 +1,12 @@
+<section class="max-w-xl mx-auto p-6">
+ <h1 class="text-3xl font-bold text-green-700 mb-4">Seu impacto</h1>
+ <p class="text-lg">
+ Hábitos concluídos: <strong>{{ concluidos() }} de {{ total() }}</strong>
+ </p>
+ <div class="w-full bg-green-100 rounded-full h-4 my-4">
+ <div class="bg-green-600 h-4 rounded-full" [style.width.%]="porcentagem()"></div>
+ </div>
+ <p class="text-2xl text-green-800">
+ Você evitou cerca de <strong>{{ co2Evitado().toFixed(1) }} kg</strong> de CO2
+ </p>
+</section>

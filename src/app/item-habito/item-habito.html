@@ -1,0 +1,11 @@
+<div class="flex items-center justify-between bg-green-50
+ border border-green-200 rounded-lg p-3">
+ <span [class.line-through]="habito().concluido"
+ [class.text-gray-400]="habito().concluido">
+ {{ habito().nome }}
+ </span>
+ <span class="flex gap-3">
+ <button (click)="concluir.emit(habito().id)" class="text-green-700">Concluir</button>
+ <button (click)="remover.emit(habito().id)" class="text-red-600">Remover</button>
+ </span>
+</div>
