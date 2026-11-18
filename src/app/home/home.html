@@ -1,0 +1,55 @@
+<section class="max-w-xl mx-auto p-6">
+  <h1 class="text-3xl font-bold text-green-700 mb-4">
+    Meus hábitos sustentáveis
+  </h1>
+
+  <form
+    (ngSubmit)="adicionar()"
+    class="flex gap-2 mb-6"
+  >
+    <input
+      name="novo"
+      [(ngModel)]="novoNome"
+      placeholder="Novo hábito..."
+      class="flex-1 border border-green-300 rounded-lg px-3 py-2"
+    />
+
+    <button
+      type="submit"
+      class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700"
+    >
+      Adicionar
+    </button>
+  </form>
+
+  <div class="space-y-2">
+    @for (h of habitos(); track h.id) {
+      <div
+        class="flex items-center justify-between bg-green-50 border border-green-200 rounded-lg p-3"
+      >
+        <span
+          [class.line-through]="h.concluido"
+          [class.text-gray-400]="h.concluido"
+        >
+          {{ h.nome }}
+        </span>
+
+        <span class="flex gap-3">
+          <button
+            (click)="concluir(h.id)"
+            class="text-green-700"
+          >
+            Concluir
+          </button>
+
+          <button
+            (click)="remover(h.id)"
+            class="text-red-600"
+          >
+            Remover
+          </button>
+        </span>
+      </div>
+    }
+  </div>
+</section>
