@@ -30,3 +30,14 @@ export class Home {
     this.servico.remover(id);
   }
 }
+
+/*
+  RESUMO DO ARQUIVO
+  Lógica da tela principal. Pega o service com inject() e só lê a lista de hábitos;
+  quem altera os dados é o service.
+  FormsModule é necessário para o [(ngModel)] do campo de texto, e ItemHabito é o
+  componente que desenha cada hábito.
+  novoNome guarda o que a pessoa digita. O adicionar() ignora texto vazio (trim),
+  manda o nome para o service e limpa o campo.
+  concluir() e remover() só repassam o pedido para o service.
+*/

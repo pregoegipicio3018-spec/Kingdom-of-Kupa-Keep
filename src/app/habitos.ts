@@ -107,3 +107,22 @@ export class HabitosService {
     this.salvar();
   }
 }
+
+/*
+  RESUMO DO ARQUIVO
+  Este service guarda a lista de hábitos e é o único que altera os dados.
+  Existe uma só cópia dele no app (providedIn: 'root'), então todas as telas veem a mesma lista.
+
+  COMO OS DADOS SÃO CARREGADOS (quando o app abre):
+  o signal habitos é criado chamando carregar(). Essa função procura no localStorage
+  o texto salvo com a chave 'habitos-sustentaveis'. Se achar, converte de volta em lista com
+  JSON.parse. Se não achar (primeira vez), usa os 8 hábitos pré-programados.
+
+  COMO OS DADOS SÃO SALVOS:
+  depois de adicionar, alternar ou remover, o service chama salvar(), que transforma a
+  lista em texto com JSON.stringify e grava no localStorage (ele só aceita texto).
+
+  adicionar: cria o hábito com id Date.now() e uma lista nova ([...lista, novo]).
+  alternar: o map inverte o concluido só do hábito com o id recebido.
+  remover: o filter mantém todos, menos o hábito com o id recebido.
+*/

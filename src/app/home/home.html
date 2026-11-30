@@ -53,3 +53,13 @@
     }
   </div>
 </section>
+
+<!--
+  RESUMO DO ARQUIVO
+  Tela principal: o formulário (ngSubmit) chama adicionar() ao clicar no botão ou apertar Enter.
+  O [(ngModel)] liga o campo à variável novoNome, nos dois sentidos.
+  O @for repete o app-item-habito para cada hábito da lista; o track h.id ajuda o Angular a
+  reconhecer cada item, e habitos() tem parênteses porque a lista é um signal.
+  [habito]="h" envia o hábito para o filho, e (concluir) e (remover) recebem o aviso dele
+  (o $event é o id). As classes do Tailwind cuidam do visual (cores verdes, espaçamento e bordas).
+-->
