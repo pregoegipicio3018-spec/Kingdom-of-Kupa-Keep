@@ -1,59 +1,54 @@
-# OatSustentabilidade
+# [Nome da aplicação]
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.6.
+Aplicação web em Angular para ajudar as pessoas a organizar hábitos sustentáveis do dia a dia.
 
-## Development server
+**Dupla:** Rafael Fernandes e [nome completo do João]
+**Disciplina:** [nome da disciplina] | **Atividade:** OAT, Aplicação Web de Sustentabilidade
 
-To start a local development server, run:
+## O problema
 
-```bash
+Pequenos hábitos do dia a dia, como gastar muita água, deixar luzes acesas ou não separar o lixo, parecem pouco, mas somados causam um grande impacto no meio ambiente. O app ajuda a lembrar e organizar esses hábitos.
+
+## O que o app faz
+
+- Mostra uma lista de hábitos sustentáveis, com 8 já cadastrados.
+- Permite adicionar novos hábitos, marcar como concluídos e remover.
+- Tem uma tela de **Estatísticas**, com hábitos concluídos, barra de progresso e uma estimativa de CO2 evitado.
+- Guarda os dados no navegador (`localStorage`), então a lista continua igual depois de recarregar ou fechar a página.
+
+## Tecnologias
+
+- Angular
+- TypeScript
+- Tailwind CSS
+- `localStorage` para a persistência dos dados
+
+## Como executar
+
+É preciso ter o [Node.js](https://nodejs.org) (versão LTS) e o Angular CLI instalados:
+
+```
+npm install -g @angular/cli
+```
+
+Depois:
+
+```
+git clone https://github.com/pregoegipicio3018-spec/Kingdom-of-Kupa-Keep.git
+cd Kingdom-of-Kupa-Keep
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Abra http://localhost:4200 no navegador.
 
-## Code scaffolding
+## Estrutura principal
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+| Arquivo | Para que serve |
+|---|---|
+| `src/app/habito.ts` | Molde de um hábito (id, nome, concluído, impacto) |
+| `src/app/habitos.ts` | Service: guarda a lista, salva e carrega os dados |
+| `src/app/home/` | Tela principal, com o formulário e a lista |
+| `src/app/item-habito/` | Componente de um hábito (`input()` e `output()`) |
+| `src/app/estatisticas/` | Segunda tela, com o impacto dos hábitos |
+| `src/app/app.routes.ts` | Rotas entre as duas telas |
